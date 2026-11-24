@@ -76,7 +76,4 @@ tests/
 ---
 
 ## Autores
-
-- Lilyan Oliveira — 301GES
-- Matheus Vieira — 525GES
 - Warley Ruivo — 424GES
