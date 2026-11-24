@@ -64,13 +64,16 @@ def calcular(lam, mu, s, N):
     # ── λ̄ = λ·(N − L) ─────────────────────────────────────────────────────────
     lam_ef = lam * (N - L)
 
+    # P(algum servidor livre) = Σ Pn, n=0..s-1
+    P_livre = sum(calcular_Pn(lam, mu, s, N, P0, n) for n in range(s))
+
     if lam_ef <= 0:
-        return dict(rho=rho, P0=P0, L=L, Lq=Lq, lam_ef=lam_ef, W=None, Wq=None)
+        return dict(rho=rho, P0=P0, L=L, Lq=Lq, lam_ef=lam_ef, W=None, Wq=None, P_livre=P_livre)
 
     W  = L  / lam_ef
     Wq = Lq / lam_ef
 
-    return dict(rho=rho, P0=P0, L=L, Lq=Lq, lam_ef=lam_ef, W=W, Wq=Wq)
+    return dict(rho=rho, P0=P0, L=L, Lq=Lq, lam_ef=lam_ef, W=W, Wq=Wq, P_livre=P_livre)
 
 
 def render():
@@ -133,6 +136,10 @@ def render():
     c1.metric("P(0) — sistema vazio",       fmtp(res["P0"]),          help="fórmula somatório slides pág. 21")
     c2.metric("λ̄ — taxa efetiva",           fmt(res["lam_ef"]),       help="λ · (N − L)")
     c3.metric("1 − ρ — ocioso/servidor",    fmtp(1 - res["lam_ef"] / (s * mu)),     help="1 − λ̄/(s·μ) — proporção de tempo que cada servidor fica sem atender")
+
+    if s > 1:
+        st.metric("P(algum servidor livre)", fmtp(res["P_livre"]),
+                  help="Σ Pn, n=0..s−1 — probabilidade de pelo menos um servidor estar ocioso")
 
     st.markdown("**Unidades operacionais**")
     st.metric("N − L — unidades operacionais", fmt(N - res["L"]),
