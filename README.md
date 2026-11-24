@@ -2,7 +2,7 @@
 
 Calculadora interativa de modelos de teoria das filas, desenvolvida como trabalho da disciplina **P108 — Otimização II** (Inatel).
 
-🔗 **Acesse o app:** https://teoria-das-filas.streamlit.app/
+🔗 **Acesse o app:** https://teoria-das-filas-azxgjddt3ybrmjc2tgwans.streamlit.app/
 
 ---
 
