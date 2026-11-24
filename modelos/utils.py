@@ -55,28 +55,39 @@ def botao_limpar():
 
 
 def safe(val):
-    """Converte string para float; retorna None se vazio ou inválido."""
+    """
+    Converte string para float, aceitando vírgula decimal e frações ("1/30").
+    Retorna None se vazio; avisa na tela e retorna None se inválido.
+    """
     if val is None:
         return None
+    texto = str(val).replace(",", ".").replace(" ", "")
+    if texto == "":
+        return None
     try:
-        v = float(str(val).replace(",", ".").strip())
-        return v if not math.isnan(v) else None
-    except Exception:
+        num, _, den = texto.partition("/")
+        v = float(num) / float(den) if den else float(num)
+        if math.isnan(v) or math.isinf(v):
+            raise ValueError
+        return v
+    except (ValueError, ZeroDivisionError):
+        st.warning(f"⚠️ \"{val}\" não é um número válido — campo ignorado. "
+                   "Use números como 0,25 ou frações como 1/30.")
         return None
 
 
 def fmt(x, d=4):
-    """Formata número removendo zeros à direita."""
+    """Formata número com vírgula decimal, removendo zeros à direita."""
     if x is None:
         return "—"
-    return f"{x:.{d}f}".rstrip("0").rstrip(".")
+    return f"{x:.{d}f}".rstrip("0").rstrip(".").replace(".", ",")
 
 
 def fmtp(x, d=4):
     """Formata como percentual."""
     if x is None:
         return "—"
-    return f"{x * 100:.{d}f}%"
+    return f"{x * 100:.{d}f}%".replace(".", ",")
 
 
 def render_parametros(lam, mu, rho):
@@ -86,6 +97,7 @@ def render_parametros(lam, mu, rho):
     c1.metric("λ", fmt(lam))
     c2.metric("μ", fmt(mu))
     c3.metric("ρ", fmt(rho))
+    st.caption("Tempos (W, Wq) na mesma unidade de tempo de λ e μ.")
 
 
 def inputs_basicos():
@@ -94,7 +106,11 @@ def inputs_basicos():
     Retorna dicionário com os valores inseridos.
     """
     st.markdown("### Entradas")
-    st.caption("Preencha o que o exercício fornece. Deixe em branco o restante.")
+    st.caption("Preencha o que o exercício fornece. Deixe em branco o restante. "
+               "Aceita vírgula (0,25) e frações (1/30).")
+    st.info("⏱️ **Unidades:** use a mesma unidade de tempo em tudo. Se λ e μ são "
+            "**por hora**, então TMC, TMS, W, Wq e t estão em **horas** — e os "
+            "resultados também saem em horas.")
 
     col1, col2 = st.columns(2)
     with col1:

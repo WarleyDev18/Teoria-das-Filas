@@ -31,7 +31,7 @@ with st.sidebar:
     st.markdown("---")
 
     st.markdown("**Selecione o modelo:**")
-    escolha = st.radio("", list(MODELOS.keys()), label_visibility="collapsed")
+    escolha = st.radio("Modelo", list(MODELOS.keys()), label_visibility="collapsed")
 
     st.markdown("---")
 
