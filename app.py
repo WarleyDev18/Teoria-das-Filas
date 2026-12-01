@@ -70,6 +70,9 @@ with st.sidebar:
 | Λ | taxa de chegada total — Λ = Σλᵢ (modelos com prioridades) |
 """)
 
+    if st.button("🧭 Guia rápido e pegadinhas", use_container_width=True):
+        st.session_state["pagina"] = "guia"
+
 # ── inicializar página padrão ──────────────────────────────────────────────────
 if "pagina" not in st.session_state:
     st.session_state["pagina"] = "calculadora"
@@ -86,6 +89,13 @@ if st.session_state["ultima_escolha"] != escolha:
 if st.session_state["pagina"] == "formulas":
     from modelos.formulas import render as render_formulas
     render_formulas()
+    if st.button("← Voltar para a calculadora"):
+        st.session_state["pagina"] = "calculadora"
+        st.rerun()
+
+elif st.session_state["pagina"] == "guia":
+    from modelos.guia import render as render_guia
+    render_guia()
     if st.button("← Voltar para a calculadora"):
         st.session_state["pagina"] = "calculadora"
         st.rerun()
